@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Bible Trivia: Divine Edition</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Bible Trivia | Divine Edition</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -468,6 +468,277 @@
         @media (prefers-reduced-motion: reduce) {
             *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
         }
+    
+        /* Divine Edition visual refresh */
+        :root {
+            --bg-base: #101511;
+            --gold-light: #f1e5cc;
+            --gold-mid: #c7a56a;
+            --gold-dark: #80613c;
+            --gold-border: rgba(202, 174, 126, 0.22);
+            --ink: #111713;
+            --forest: #19231c;
+            --paper: #f3eee4;
+            --brass: #d6b983;
+        }
+
+        body {
+            background: var(--bg-base);
+            color: var(--paper);
+            font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        }
+        .aurora-bg {
+            background:
+                radial-gradient(ellipse at 14% 5%, rgba(130, 119, 66, .14), transparent 32%),
+                radial-gradient(ellipse at 93% 82%, rgba(38, 78, 58, .18), transparent 34%),
+                linear-gradient(145deg, #121814 0%, #0e1310 58%, #111611 100%);
+        }
+        .aurora-blob { display: none; }
+        .starfield {
+            opacity: .22;
+            background-image:
+                radial-gradient(1px 1px at 12% 18%, rgba(218, 198, 158, .42), transparent),
+                radial-gradient(1px 1px at 84% 24%, rgba(218, 198, 158, .3), transparent),
+                radial-gradient(1px 1px at 72% 79%, rgba(218, 198, 158, .28), transparent),
+                radial-gradient(1px 1px at 33% 68%, rgba(218, 198, 158, .25), transparent);
+            background-size: 480px 480px;
+        }
+        .font-display {
+            font-family: Georgia, "Times New Roman", serif;
+            letter-spacing: -.035em;
+        }
+        .bento-card {
+            background: linear-gradient(145deg, rgba(31, 39, 32, .96), rgba(20, 27, 22, .98));
+            border: 1px solid rgba(204, 179, 136, .18);
+            border-radius: 22px;
+            box-shadow: 0 24px 64px rgba(0, 0, 0, .36), inset 0 1px rgba(255, 255, 255, .045);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+        }
+        .btn-primary {
+            color: #1b2019;
+            background: linear-gradient(145deg, #ead7ad, #c5a36d);
+            border: 1px solid rgba(246, 232, 202, .7);
+            border-radius: 14px;
+            box-shadow: 0 5px 0 #806441, 0 12px 24px rgba(0, 0, 0, .2), inset 0 1px rgba(255, 255, 255, .5);
+            transition: transform .2s ease, box-shadow .2s ease, filter .2s ease;
+        }
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-2px);
+            filter: brightness(1.035);
+            box-shadow: 0 7px 0 #806441, 0 18px 32px rgba(0, 0, 0, .28), inset 0 1px rgba(255, 255, 255, .6);
+        }
+        .btn-primary:active:not(:disabled) { transform: translateY(3px); }
+        .btn-secondary {
+            color: #eee7d9;
+            background: linear-gradient(145deg, rgba(54, 66, 54, .82), rgba(31, 41, 33, .94));
+            border: 1px solid rgba(205, 184, 144, .22);
+            border-radius: 14px;
+            box-shadow: 0 4px 0 rgba(8, 12, 9, .8), inset 0 1px rgba(255, 255, 255, .055);
+            transition: transform .2s ease, border-color .2s ease, background .2s ease;
+        }
+        .btn-secondary:hover:not(:disabled) {
+            background: linear-gradient(145deg, rgba(70, 83, 66, .94), rgba(40, 52, 42, .98));
+            border-color: rgba(216, 190, 142, .52);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 0 rgba(8, 12, 9, .8), 0 14px 25px rgba(0, 0, 0, .22);
+        }
+        .btn-secondary:active:not(:disabled) { transform: translateY(2px); }
+        .input-premium {
+            background: rgba(11, 16, 12, .76);
+            border: 1px solid rgba(205, 184, 144, .26);
+            color: #f4eee3;
+            border-radius: 12px;
+            box-shadow: inset 0 2px 8px rgba(0, 0, 0, .32);
+        }
+        .input-premium::placeholder { color: rgba(222, 216, 199, .42); }
+        .input-premium:focus {
+            border-color: #d3b57f;
+            box-shadow: inset 0 2px 8px rgba(0, 0, 0, .35), 0 0 0 3px rgba(202, 174, 126, .14);
+        }
+        button:focus-visible, input:focus-visible, textarea:focus-visible {
+            outline: 2px solid rgba(225, 202, 158, .95);
+            outline-offset: 3px;
+        }
+        .eyebrow { color: #d6b983; letter-spacing: .17em; }
+        .text-gradient { background-image: linear-gradient(180deg, #f6efe1, #d3b57f); }
+        .sound-pill {
+            color: #e7ddca !important;
+            background: rgba(24, 31, 25, .9) !important;
+            border: 1px solid rgba(205, 184, 144, .25) !important;
+            border-radius: 999px;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, .28);
+            backdrop-filter: blur(14px);
+        }
+        .sound-pill:hover { border-color: rgba(219, 194, 148, .62) !important; }
+        .sound-pill.muted { opacity: .48; }
+        .timer-track { height: 9px; background: rgba(7, 12, 8, .76); border: 1px solid rgba(203, 180, 134, .23); padding: 1px; }
+        .timer-fill { background: linear-gradient(90deg, #8aa27c, #d2b47d); }
+        .timer-urgent { background: linear-gradient(90deg, #ba755e, #e0aa7c) !important; box-shadow: 0 0 12px rgba(190, 124, 91, .33); }
+        .ans-btn {
+            border: 1px solid rgba(255, 255, 255, .13);
+            border-radius: 19px;
+            box-shadow: 0 6px 0 rgba(5, 9, 6, .5), 0 14px 28px rgba(0, 0, 0, .16);
+            transition: transform .2s ease, border-color .2s ease, filter .2s ease, box-shadow .2s ease;
+        }
+        .ans-btn::before {
+            height: 52%;
+            background: linear-gradient(180deg, rgba(255, 255, 255, .07), transparent);
+        }
+        .ans-btn:hover:not(:disabled) {
+            filter: brightness(1.12);
+            transform: translateY(-3px);
+            box-shadow: 0 9px 0 rgba(5, 9, 6, .5), 0 20px 38px rgba(0, 0, 0, .22);
+        }
+        .ans-btn:active:not(:disabled) { transform: translateY(2px); }
+        .ans-red { background: linear-gradient(140deg, #563b39, #392d2b); }
+        .ans-blue { background: linear-gradient(140deg, #344c56, #26363c); }
+        .ans-yellow { background: linear-gradient(140deg, #62523a, #403728); }
+        .ans-green { background: linear-gradient(140deg, #3c5545, #293c31); }
+        .ans-choice-symbol {
+            background: rgba(8, 13, 9, .22);
+            border-color: rgba(236, 226, 205, .22);
+            border-radius: 12px;
+        }
+        .ans-copy { color: #f3eee4; }
+        .avatar-wrap {
+            border-color: rgba(209, 181, 128, .34);
+            background: radial-gradient(circle at 35% 25%, #64715c, #26342a);
+            box-shadow: 0 5px 14px rgba(0, 0, 0, .3);
+        }
+        .avatar-wrap:hover { border-color: #ddc28e; }
+        .avatar-wrap.selected {
+            border-color: #e1c894;
+            box-shadow: 0 0 0 3px rgba(225, 200, 148, .16), 0 0 24px rgba(210, 183, 132, .23);
+        }
+        .leaderboard-row {
+            background: rgba(20, 28, 22, .78);
+            border-color: rgba(205, 184, 144, .15);
+        }
+        .leaderboard-row:hover { border-color: rgba(205, 184, 144, .38); }
+        .top-three-row { border-color: rgba(210, 183, 132, .36); background: linear-gradient(100deg, rgba(112, 91, 57, .24), rgba(27, 37, 29, .72)); }
+        .leaderboard-points { color: #e8d3a9; background: rgba(183, 147, 88, .12); border-color: rgba(205, 184, 144, .23); }
+        .leaderboard-rank { color: #d8bc89; }
+        .custom-scroll::-webkit-scrollbar-track { background: rgba(10, 15, 11, .45); }
+        .custom-scroll::-webkit-scrollbar-thumb { background: rgba(202, 174, 126, .34); }
+
+        [class~="text-yellow-50"], [class~="text-yellow-100"] { color: #f1e6d2 !important; }
+        [class~="text-yellow-200"] { color: #e3cc9e !important; }
+        [class~="text-yellow-300"] { color: #d4b77e !important; }
+        [class~="text-yellow-400"] { color: #c9a96e !important; }
+        [class~="text-amber-200"] { color: #dfc38f !important; }
+        [class~="text-amber-300"] { color: #d2ae72 !important; }
+        [class~="text-emerald-200"], [class~="text-emerald-300"] { color: #a9c19a !important; }
+        [class~="text-rose-300"] { color: #d69c8d !important; }
+        [class~="text-slate-300"], [class~="text-slate-200"] { color: #d4d6ca !important; }
+        [class~="bg-indigo-950/70"], [class~="bg-black/25"], [class~="bg-black/30"], [class~="bg-black/35"] {
+            background-color: rgba(13, 19, 14, .56) !important;
+        }
+
+        .home-shell {
+            width: min(70rem, 100%);
+            display: grid;
+            grid-template-columns: minmax(0, 1.08fr) minmax(330px, .82fr);
+            align-items: center;
+            gap: clamp(2.5rem, 7vw, 7rem);
+            margin: auto;
+            padding: 4.5rem 1rem 2rem;
+            position: relative;
+            z-index: 2;
+        }
+        .home-intro { padding: 1.5rem 0; }
+        .home-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 3.2rem; }
+        .home-sigil {
+            width: 42px; height: 42px; border-radius: 13px; display: grid; place-items: center;
+            color: #d8bd8c; border: 1px solid rgba(211, 185, 134, .34);
+            background: linear-gradient(145deg, rgba(91, 93, 61, .24), rgba(27, 43, 32, .44));
+        }
+        .home-sigil svg { width: 28px; height: 28px; }
+        .home-brand-name { color: #d9c59e; font-size: .68rem; font-weight: 700; letter-spacing: .22em; }
+        .home-kicker { color: #c9b990; font-size: .68rem; font-weight: 700; letter-spacing: .2em; margin-bottom: 1.1rem; }
+        .home-title {
+            color: #f2eee4;
+            font: 500 clamp(3.9rem, 8.4vw, 7rem)/.88 Georgia, "Times New Roman", serif;
+            letter-spacing: -.065em;
+            margin: 0 0 1.45rem;
+        }
+        .home-title em { color: #d5bb8c; font-style: italic; font-weight: 400; }
+        .home-copy { max-width: 33rem; color: #c5c9bd; font-size: clamp(.97rem, 1.4vw, 1.12rem); line-height: 1.8; }
+        .home-stats { display: flex; gap: clamp(1rem, 3vw, 2.6rem); margin-top: 2.3rem; }
+        .home-stats > div { display: flex; flex-direction: column; gap: .15rem; }
+        .home-stats strong { font: 500 1.4rem Georgia, serif; color: #e4d1a9; }
+        .home-stats span { color: #969f92; font-size: .68rem; letter-spacing: .025em; }
+        .home-note {
+            display: flex; align-items: flex-start; gap: 13px; max-width: 31rem; margin-top: 2.2rem;
+            border-top: 1px solid rgba(205, 184, 144, .17); padding-top: 1.25rem;
+        }
+        .home-note-mark { color: #d2b57d; font-size: 1.1rem; line-height: 1; }
+        .home-note-label { color: #c9b990; font-size: .68rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+        .home-note p { color: #aeb6a9; font-size: .8rem; margin-top: .25rem; line-height: 1.55; }
+        .home-actions {
+            padding: clamp(1.5rem, 3.5vw, 2.6rem);
+            border: 1px solid rgba(211, 185, 134, .19);
+            border-radius: 24px;
+            background: linear-gradient(155deg, rgba(34, 43, 35, .91), rgba(23, 31, 25, .94));
+            box-shadow: 0 26px 70px rgba(0, 0, 0, .28), inset 0 1px rgba(255, 255, 255, .045);
+        }
+        .home-actions-top { margin-bottom: 1.8rem; }
+        .home-actions-top .eyebrow { margin-bottom: .7rem; }
+        .home-actions-top h2 { color: #f0ebe0; font: 500 1.75rem/1.2 Georgia, serif; letter-spacing: -.035em; }
+        .home-actions-top > p:last-child { color: #aeb6a9; font-size: .82rem; line-height: 1.65; margin-top: .55rem; }
+        .home-action {
+            width: 100%; display: flex; align-items: center; gap: 14px; text-align: left; padding: 1rem 1.05rem;
+            border-radius: 15px; position: relative; cursor: pointer;
+            transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease, background .2s ease;
+        }
+        .home-action:hover { transform: translateY(-2px); }
+        .home-action-primary {
+            color: #171d16; background: linear-gradient(135deg, #ead7ad, #c5a36d);
+            border: 1px solid rgba(248, 237, 214, .7); box-shadow: 0 5px 0 #806441, 0 14px 28px rgba(0, 0, 0, .18);
+        }
+        .home-action-primary:hover { box-shadow: 0 7px 0 #806441, 0 20px 34px rgba(0, 0, 0, .27); }
+        .home-action-secondary {
+            color: #eee7d9; background: rgba(65, 77, 63, .35); border: 1px solid rgba(205, 184, 144, .2);
+        }
+        .home-action-secondary:hover { background: rgba(76, 88, 70, .55); border-color: rgba(205, 184, 144, .46); }
+        .home-action-icon { width: 38px; height: 38px; display: grid; place-items: center; flex: 0 0 38px; border-radius: 11px; background: rgba(27, 34, 25, .11); }
+        .home-action-secondary .home-action-icon { background: rgba(9, 15, 10, .25); color: #dfca9d; }
+        .home-action-icon svg { width: 20px; height: 20px; }
+        .home-action-copy { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+        .home-action-copy strong { font-size: .94rem; font-weight: 700; }
+        .home-action-copy small { font-size: .71rem; opacity: .77; line-height: 1.4; }
+        .home-action-arrow { margin-left: auto; font-size: 1.05rem; opacity: .7; transition: transform .2s ease; }
+        .home-action:hover .home-action-arrow { transform: translate(2px, -2px); }
+        .home-action-divider { display: flex; align-items: center; gap: 12px; margin: 1.4rem 0; color: #8f998c; font-size: .62rem; font-weight: 700; letter-spacing: .16em; }
+        .home-action-divider::before, .home-action-divider::after { content: ""; height: 1px; flex: 1; background: rgba(205, 184, 144, .16); }
+        .home-actions-foot { display: flex; align-items: center; gap: 8px; margin-top: 1.5rem; color: #9fa89b; font-size: .68rem; }
+        .home-live-dot { width: 7px; height: 7px; border-radius: 50%; background: #9cb987; box-shadow: 0 0 0 4px rgba(156, 185, 135, .09); }
+        .correct-radio-label.is-correct { border-color: #a9c19a !important; background: rgba(119, 155, 100, .18) !important; }
+
+        @media (max-width: 800px) {
+            .home-shell { grid-template-columns: 1fr; gap: 1.25rem; max-width: 37rem; padding: 5rem .25rem 1.5rem; }
+            .home-intro { text-align: center; padding: .2rem 0 .6rem; }
+            .home-brand { justify-content: center; margin-bottom: 1.6rem; }
+            .home-title { font-size: clamp(3.7rem, 14vw, 5.3rem); }
+            .home-copy, .home-note { margin-left: auto; margin-right: auto; }
+            .home-stats { justify-content: center; gap: clamp(1rem, 5vw, 2rem); margin-top: 1.6rem; }
+            .home-note { justify-content: center; text-align: left; margin-top: 1.4rem; }
+        }
+        @media (max-width: 440px) {
+            .home-shell { padding-top: 5.5rem; }
+            .home-actions { padding: 1.25rem; }
+            .home-stats { gap: .8rem; }
+            .home-stats span { font-size: .62rem; }
+            .home-stats strong { font-size: 1.2rem; }
+            .answer-grid { grid-template-rows: repeat(2, minmax(96px, 1fr)); }
+            .ans-btn { min-height: 96px; padding: 11px; gap: 9px; }
+            .ans-choice-symbol { width: 36px; height: 36px; border-radius: 10px; padding: 6px; }
+            .ans-copy { font-size: .83rem; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+        }
+
     </style>
 </head>
 <body>
@@ -487,12 +758,12 @@
             <span>💛</span>
             <span class="hidden sm:inline">Support</span>
         </button>
-        <button id="btn-toggle-music" onclick="toggleMusic()" class="sound-pill px-2.5 py-1.5 rounded-full flex items-center gap-1.5 text-xs font-semibold text-yellow-100" title="Toggle Cinematic Music">
-            <span id="music-icon">🎻</span>
+        <button id="btn-toggle-music" onclick="toggleMusic()" class="sound-pill px-2.5 py-1.5 rounded-full flex items-center gap-1.5 text-xs font-semibold text-yellow-100" title="Toggle ambient music">
+            <span id="music-icon">♫</span>
             <span class="hidden sm:inline" id="music-label">Music On</span>
         </button>
-        <button id="btn-toggle-sfx" onclick="toggleSFX()" class="sound-pill px-2.5 py-1.5 rounded-full flex items-center gap-1.5 text-xs font-semibold text-yellow-100" title="Toggle Sound Effects">
-            <span id="sfx-icon">🔔</span>
+        <button id="btn-toggle-sfx" onclick="toggleSFX()" class="sound-pill px-2.5 py-1.5 rounded-full flex items-center gap-1.5 text-xs font-semibold text-yellow-100" title="Toggle game sounds">
+            <span id="sfx-icon">✦</span>
             <span class="hidden sm:inline" id="sfx-label">SFX On</span>
         </button>
     </div>
@@ -526,7 +797,7 @@
                     <span>☕ Buy the Creator a Coffee / Support</span>
                 </a>
                 <a id="link-buy-pro-pass" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-3 btn-secondary rounded-xl font-semibold text-xs text-yellow-200 flex items-center justify-center gap-1.5">
-                    <span>🔑 Get Unlimited Sermon Builder Passcode</span>
+                    <span>🔑 Unlock unlimited custom questions</span>
                 </a>
             </div>
 
@@ -563,37 +834,76 @@
 
     <!-- Home -->
     <div id="screen-home" class="screen-container screen-scroll justify-center items-center p-4 sm:p-6">
-        <div class="bento-card home-card p-6 sm:p-10 w-full max-w-lg text-center flex flex-col items-center my-auto shrink-0">
-            <div class="mb-6 text-center relative z-10">
-                <div class="w-14 h-14 sm:w-16 sm:h-16 mx-auto mb-3.5 rounded-2xl bg-gradient-to-b from-yellow-300/20 to-amber-600/20 border border-yellow-300/50 flex items-center justify-center shadow-lg">
-                    <svg class="w-8 h-8 sm:w-9 sm:h-9 text-yellow-300" viewBox="0 0 24 24" fill="currentColor">
-                        <path d="M5 16L3 5l5.5 5L12 4l3.5 6L21 5l-2 11H5zm14 3c0 .6-.4 1-1 1H6c-.6 0-1-.4-1-1v-1h14v1z"/>
-                    </svg>
+        <main class="home-shell">
+            <section class="home-intro" aria-labelledby="home-title">
+                <div class="home-brand">
+                    <div class="home-sigil" aria-hidden="true">
+                        <svg viewBox="0 0 32 32" fill="none">
+                            <path d="M5.5 7.5c4.2-1.7 7.7-.9 10.5 1.7v17c-2.8-2.6-6.3-3.4-10.5-1.7v-17Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                            <path d="M26.5 7.5c-4.2-1.7-7.7-.9-10.5 1.7v17c2.8-2.6 6.3-3.4 10.5-1.7v-17Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                            <path d="M16 9.2v17" stroke="currentColor" stroke-width="1.25"/>
+                            <path d="M9 12.5c1.7-.4 3.2-.1 4.5.7M23 12.5c-1.7-.4-3.2-.1-4.5.7" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <span class="home-brand-name">DIVINE EDITION</span>
                 </div>
-                <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-yellow-400/10 border border-yellow-400/30 text-yellow-200 text-xs font-semibold mb-2.5">
-                    Divine Edition
+
+                <p class="home-kicker">SCRIPTURE · COMMUNITY · PLAY</p>
+                <h1 id="home-title" class="home-title">Bible<br><em>Trivia.</em></h1>
+                <p class="home-copy">A thoughtful, lively quiz for the stories we share. Gather your people, take a seat, and see what you remember.</p>
+
+                <div class="home-stats" aria-label="Game details">
+                    <div><strong>10</strong><span>rounds per match</span></div>
+                    <div><strong>36</strong><span>characters to choose</span></div>
+                    <div><strong>Live</strong><span>play on any device</span></div>
                 </div>
-                <h1 class="font-display text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-2">Bible Trivia</h1>
-                <p class="mt-1 max-w-sm mx-auto text-xs sm:text-sm leading-relaxed text-slate-300">Pick your Bible character, join the room, and test your knowledge of Scripture.</p>
-            </div>
-            <div class="w-full flex flex-col gap-3 relative z-10">
-                <button onclick="showScreen('screen-player-join')" class="w-full py-3.5 sm:py-4 btn-primary rounded-2xl text-base sm:text-lg font-bold flex items-center justify-center gap-2">
-                    <span>Join Live Game</span>
-                </button>
-                <p class="-mt-1 text-xs text-slate-400">Have a 5-character Room PIN or QR Code?</p>
-                <div class="relative flex items-center py-1">
-                    <div class="flex-grow border-t border-white/10"></div>
-                    <span class="flex-shrink-0 mx-4 text-xs font-semibold text-slate-400 uppercase">Or</span>
-                    <div class="flex-grow border-t border-white/10"></div>
+
+                <aside class="home-note">
+                    <span class="home-note-mark" aria-hidden="true">✦</span>
+                    <div>
+                        <span class="home-note-label">A little friendly rivalry</span>
+                        <p>Learn the stories. Share what you know. Celebrate every round.</p>
+                    </div>
+                </aside>
+            </section>
+
+            <section class="home-actions" aria-labelledby="home-actions-title">
+                <div class="home-actions-top">
+                    <p class="eyebrow">YOUR NEXT GAME</p>
+                    <h2 id="home-actions-title">How will you play?</h2>
+                    <p>Join a room in progress or bring everyone together and host.</p>
                 </div>
-                <button onclick="openHostSetupScreen()" class="w-full py-3.5 btn-secondary rounded-2xl text-sm sm:text-base font-semibold">
-                    Host a Match
+
+                <button onclick="showScreen('screen-player-join')" class="home-action home-action-primary">
+                    <span class="home-action-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none"><path d="M4 12h15m-6-6 6 6-6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </span>
+                    <span class="home-action-copy">
+                        <strong>Join a live game</strong>
+                        <small>Enter a room PIN and choose your character</small>
+                    </span>
+                    <span class="home-action-arrow" aria-hidden="true">↗</span>
                 </button>
-                <button onclick="openSupportModal()" class="mt-2 text-xs font-semibold text-yellow-200/80 hover:text-yellow-200 flex items-center justify-center gap-1.5 transition-colors">
-                    <span>💛</span> Blessed by this game? Support the Creator
+
+                <div class="home-action-divider"><span>OR START A ROOM</span></div>
+
+                <button onclick="openHostSetupScreen()" class="home-action home-action-secondary">
+                    <span class="home-action-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none"><path d="M12 4.5v15m-7.5-7.5h15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                    </span>
+                    <span class="home-action-copy">
+                        <strong>Host a match</strong>
+                        <small>Choose a difficulty and invite your group</small>
+                    </span>
+                    <span class="home-action-arrow" aria-hidden="true">↗</span>
                 </button>
-            </div>
-        </div>
+
+                <div class="home-actions-foot">
+                    <span class="home-live-dot"></span>
+                    <span>Ready when your group is</span>
+                </div>
+            </section>
+        </main>
     </div>
 
     <!-- Host Setup -->
@@ -613,21 +923,21 @@
             <div class="flex flex-col gap-2.5 sm:gap-3 relative z-10">
                 <button onclick="createRoom('easy')" class="w-full py-3.5 px-4 sm:px-5 rounded-2xl btn-secondary flex justify-between items-center group">
                     <div class="text-left">
-                        <div class="text-base sm:text-lg font-bold text-emerald-300">👼 Baby Christian</div>
+                        <div class="text-base sm:text-lg font-bold text-emerald-300">✦ Warm-up</div>
                         <div class="text-xs text-slate-300 mt-0.5">Beginner stories · <span id="remaining-easy" class="text-emerald-200 font-semibold">50 fresh left</span></div>
                     </div>
                     <span class="text-xs font-semibold bg-emerald-500/20 border border-emerald-400/30 text-emerald-200 px-2.5 py-1 rounded-full shrink-0">10s · Easy</span>
                 </button>
                 <button onclick="createRoom('medium')" class="w-full py-3.5 px-4 sm:px-5 rounded-2xl btn-secondary flex justify-between items-center group">
                     <div class="text-left">
-                        <div class="text-base sm:text-lg font-bold text-amber-300">⚔️ Bible Warrior</div>
+                        <div class="text-base sm:text-lg font-bold text-amber-300">✦ Deep Dive</div>
                         <div class="text-xs text-slate-300 mt-0.5">Parables & prophets · <span id="remaining-medium" class="text-amber-200 font-semibold">50 fresh left</span></div>
                     </div>
                     <span class="text-xs font-semibold bg-amber-500/20 border border-amber-400/30 text-amber-200 px-2.5 py-1 rounded-full shrink-0">15s · Med</span>
                 </button>
                 <button onclick="createRoom('hard')" class="w-full py-3.5 px-4 sm:px-5 rounded-2xl btn-secondary flex justify-between items-center group">
                     <div class="text-left">
-                        <div class="text-base sm:text-lg font-bold text-rose-300">👑 Transcendent</div>
+                        <div class="text-base sm:text-lg font-bold text-rose-300">✦ Expert</div>
                         <div class="text-xs text-slate-300 mt-0.5">Deep scripture · <span id="remaining-hard" class="text-rose-200 font-semibold">50 fresh left</span></div>
                     </div>
                     <span class="text-xs font-semibold bg-rose-500/20 border border-rose-400/30 text-rose-200 px-2.5 py-1 rounded-full shrink-0">20s · Hard</span>
@@ -641,8 +951,8 @@
 
                 <button onclick="openCustomBuilder()" class="w-full py-3.5 px-4 sm:px-5 rounded-2xl btn-secondary flex justify-between items-center group border-yellow-400/40">
                     <div class="text-left">
-                        <div class="text-base sm:text-lg font-bold text-yellow-200">📜 Custom Sermon Builder</div>
-                        <div class="text-xs text-slate-300 mt-0.5">Create your own Sunday sermon questions</div>
+                        <div class="text-base sm:text-lg font-bold text-yellow-200">✦ Custom Quiz Builder</div>
+                        <div class="text-xs text-slate-300 mt-0.5">Build a question set for your next gathering</div>
                     </div>
                     <span id="custom-count-badge" class="text-xs font-semibold bg-yellow-400/20 border border-yellow-300/40 text-yellow-200 px-2.5 py-1 rounded-full shrink-0">0 Saved</span>
                 </button>
@@ -659,7 +969,7 @@
                     Back
                 </button>
                 <div class="flex items-center gap-2">
-                    <h2 class="font-display text-base sm:text-xl font-bold text-white">Custom Sermon Questions</h2>
+                    <h2 class="font-display text-base sm:text-xl font-bold text-white">Custom Quiz Questions</h2>
                     <button id="builder-pro-badge" onclick="openSupportModal()" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-yellow-400/20 border border-yellow-400/40 text-yellow-200">
                         🔓 Unlock Unlimited
                     </button>
@@ -1191,10 +1501,15 @@
         }
 
         // =========================================================================
-        // 🎻 CINEMATIC BIBLICAL ORCHESTRA (STRINGS, TIMPANI DRUMS & ROMAN BRASS)
+        // 🌿 ORIGINAL ACOUSTIC-STYLE SCORE AND GAME CUES
         // =========================================================================
         const SoundEngine = {
             ctx: null,
+            master: null,
+            musicBus: null,
+            sfxBus: null,
+            convolver: null,
+            reverbGain: null,
             musicEnabled: true,
             sfxEnabled: true,
             bgmInterval: null,
@@ -1205,10 +1520,46 @@
             init() {
                 if (!this.ctx) {
                     const AudioCtx = window.AudioContext || window.webkitAudioContext;
-                    if (AudioCtx) this.ctx = new AudioCtx();
+                    if (!AudioCtx) return;
+                    this.ctx = new AudioCtx();
+                    this.master = this.ctx.createGain();
+                    this.musicBus = this.ctx.createGain();
+                    this.sfxBus = this.ctx.createGain();
+                    this.convolver = this.ctx.createConvolver();
+                    this.reverbGain = this.ctx.createGain();
+
+                    this.master.gain.value = 0.88;
+                    this.musicBus.gain.value = this.musicEnabled ? 0.42 : 0.001;
+                    this.sfxBus.gain.value = this.sfxEnabled ? 0.86 : 0.001;
+                    this.reverbGain.gain.value = 0.2;
+
+                    const length = Math.floor(this.ctx.sampleRate * 2.1);
+                    const impulse = this.ctx.createBuffer(2, length, this.ctx.sampleRate);
+                    for (let channel = 0; channel < 2; channel++) {
+                        const data = impulse.getChannelData(channel);
+                        for (let i = 0; i < length; i++) {
+                            const fade = Math.pow(1 - i / length, 3.4);
+                            data[i] = (Math.random() * 2 - 1) * fade * (channel ? .78 : 1);
+                        }
+                    }
+                    this.convolver.buffer = impulse;
+                    this.musicBus.connect(this.master);
+                    this.sfxBus.connect(this.master);
+                    this.convolver.connect(this.reverbGain);
+                    this.reverbGain.connect(this.master);
+                    this.master.connect(this.ctx.destination);
                 }
-                if (this.ctx && this.ctx.state === 'suspended') {
-                    this.ctx.resume();
+                if (this.ctx.state === 'suspended') this.ctx.resume();
+            },
+
+            route(source, music = false, send = 0.12) {
+                if (!this.ctx) return;
+                source.connect(music ? this.musicBus : this.sfxBus);
+                if (send > 0 && this.convolver) {
+                    const sendGain = this.ctx.createGain();
+                    sendGain.gain.value = send;
+                    source.connect(sendGain);
+                    sendGain.connect(this.convolver);
                 }
             },
 
@@ -1218,8 +1569,11 @@
                 const bufferSize = this.ctx.sampleRate * 2;
                 const buffer = this.ctx.createBuffer(1, bufferSize, this.ctx.sampleRate);
                 const data = buffer.getChannelData(0);
+                let last = 0;
                 for (let i = 0; i < bufferSize; i++) {
-                    data[i] = Math.random() * 2 - 1;
+                    const white = Math.random() * 2 - 1;
+                    last = last * .72 + white * .28;
+                    data[i] = last;
                 }
                 this.noiseBuffer = buffer;
                 return buffer;
@@ -1227,381 +1581,310 @@
 
             playNote(freq, type = 'sine', duration = 0.35, startTime = 0, volume = 0.14) {
                 if (!this.sfxEnabled) return;
-                this.init();
-                if (!this.ctx) return;
-                const now = this.ctx.currentTime + startTime;
-                const osc = this.ctx.createOscillator();
-                const gain = this.ctx.createGain();
-                osc.type = type;
-                osc.frequency.setValueAtTime(freq, now);
-
-                gain.gain.setValueAtTime(0.001, now);
-                gain.gain.linearRampToValueAtTime(volume, now + 0.02);
-                gain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
-
-                osc.connect(gain);
-                gain.connect(this.ctx.destination);
-                osc.start(now);
-                osc.stop(now + duration + 0.02);
+                this.playPluck(freq, duration, volume, false, startTime);
             },
 
-            playBrassNote(freq, startOffset, duration, vol = 0.16) {
+            playPluck(freq, duration = 1, volume = 0.04, music = false, startTime = 0) {
+                if (music ? !this.musicEnabled : !this.sfxEnabled) return;
+                this.init();
+                if (!this.ctx) return;
+
+                const now = this.ctx.currentTime + startTime;
+                const filter = this.ctx.createBiquadFilter();
+                const body = this.ctx.createGain();
+                filter.type = 'lowpass';
+                filter.frequency.setValueAtTime(Math.min(4200, freq * 8), now);
+                filter.Q.value = .55;
+                body.gain.setValueAtTime(1, now);
+                filter.connect(body);
+                this.route(body, music, music ? .22 : .15);
+
+                const partials = [
+                    { ratio: 1, level: 1, tail: 1 },
+                    { ratio: 2.01, level: .34, tail: .68 },
+                    { ratio: 3.92, level: .13, tail: .43 },
+                    { ratio: 5.55, level: .055, tail: .29 }
+                ];
+                partials.forEach((partial, index) => {
+                    const osc = this.ctx.createOscillator();
+                    const amp = this.ctx.createGain();
+                    osc.type = index === 0 ? 'triangle' : 'sine';
+                    osc.frequency.setValueAtTime(freq * partial.ratio, now);
+                    osc.detune.setValueAtTime((Math.random() - .5) * 3.5, now);
+                    const peak = Math.max(.001, volume * partial.level);
+                    const end = Math.max(.08, duration * partial.tail);
+                    amp.gain.setValueAtTime(.0005, now);
+                    amp.gain.linearRampToValueAtTime(peak, now + .008);
+                    amp.gain.exponentialRampToValueAtTime(.0006, now + end);
+                    osc.connect(amp);
+                    amp.connect(filter);
+                    osc.start(now);
+                    osc.stop(now + end + .025);
+                });
+            },
+
+            playHornTone(freq, startOffset = 0, duration = .7, volume = .09) {
+                if (!this.sfxEnabled) return;
+                this.init();
                 if (!this.ctx) return;
                 const now = this.ctx.currentTime + startOffset;
-
-                const osc1 = this.ctx.createOscillator();
-                const osc2 = this.ctx.createOscillator();
-                const subOsc = this.ctx.createOscillator();
                 const filter = this.ctx.createBiquadFilter();
-                const gain = this.ctx.createGain();
-
-                osc1.type = 'sawtooth';
-                osc2.type = 'sawtooth';
-                subOsc.type = 'triangle';
-
-                osc1.frequency.setValueAtTime(freq, now);
-                osc2.frequency.setValueAtTime(freq * 1.004, now);
-                subOsc.frequency.setValueAtTime(freq * 0.5, now);
-
+                const amp = this.ctx.createGain();
                 filter.type = 'lowpass';
-                filter.Q.setValueAtTime(2.2, now);
-                filter.frequency.setValueAtTime(freq * 1.5, now);
-                filter.frequency.exponentialRampToValueAtTime(freq * 6.5, now + 0.045);
-                filter.frequency.exponentialRampToValueAtTime(freq * 3.8, now + duration);
+                filter.frequency.setValueAtTime(freq * 5.2, now);
+                filter.frequency.exponentialRampToValueAtTime(freq * 3.2, now + duration * .55);
+                filter.Q.value = .7;
+                amp.gain.setValueAtTime(.0005, now);
+                amp.gain.linearRampToValueAtTime(volume, now + .085);
+                amp.gain.setValueAtTime(volume * .86, now + duration * .68);
+                amp.gain.exponentialRampToValueAtTime(.0006, now + duration);
+                filter.connect(amp);
+                this.route(amp, false, .26);
+                [1, 1.5, 2.04].forEach((ratio, index) => {
+                    const osc = this.ctx.createOscillator();
+                    const partial = this.ctx.createGain();
+                    osc.type = index === 0 ? 'sawtooth' : 'triangle';
+                    osc.frequency.setValueAtTime(freq * ratio, now);
+                    osc.frequency.linearRampToValueAtTime(freq * ratio * 1.012, now + .12);
+                    osc.frequency.linearRampToValueAtTime(freq * ratio * .997, now + duration);
+                    partial.gain.value = index === 0 ? 1 : (index === 1 ? .23 : .075);
+                    osc.connect(partial);
+                    partial.connect(filter);
+                    osc.start(now);
+                    osc.stop(now + duration + .03);
+                });
+            },
 
-                gain.gain.setValueAtTime(0.001, now);
-                gain.gain.linearRampToValueAtTime(vol, now + 0.03);
-                gain.gain.setValueAtTime(vol * 0.9, now + Math.max(0.04, duration - 0.08));
-                gain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
-
-                osc1.connect(filter);
-                osc2.connect(filter);
-                subOsc.connect(filter);
-                filter.connect(gain);
-                gain.connect(this.ctx.destination);
-
-                osc1.start(now);
-                osc2.start(now);
-                subOsc.start(now);
-                osc1.stop(now + duration + 0.03);
-                osc2.stop(now + duration + 0.03);
-                subOsc.stop(now + duration + 0.03);
+            playBrassNote(freq, startOffset, duration, vol = .12) {
+                this.playHornTone(freq, startOffset, duration, vol);
             },
 
             shofar() {
                 if (!this.sfxEnabled) return;
-                this.init();
-                if (!this.ctx) return;
-
-                const fanfare = [
-                    { f: 392.00, h: 196.00, t: 0.00, d: 0.14, v: 0.14 },
-                    { f: 523.25, h: 261.63, t: 0.15, d: 0.14, v: 0.15 },
-                    { f: 659.25, h: 329.63, t: 0.30, d: 0.14, v: 0.16 },
-                    { f: 783.99, h: 523.25, t: 0.46, d: 0.68, v: 0.19 }
-                ];
-
-                fanfare.forEach(note => {
-                    this.playBrassNote(note.f, note.t, note.d, note.v);
-                    this.playBrassNote(note.h, note.t, note.d, note.v * 0.65);
-                });
-                this.playBrassNote(659.25, 0.46, 0.68, 0.12);
+                this.playHornTone(146.83, 0, .67, .075);
+                this.playHornTone(174.61, .74, .34, .067);
+                this.playHornTone(196, 1.12, .82, .08);
             },
 
-            drumRoll(durationSeconds = 1.4, intensity = 1.0) {
+            playCinematicDrum(type = 'timpani', vol = .07, music = true) {
+                if (music ? !this.musicEnabled : !this.sfxEnabled) return;
+                this.init();
+                if (!this.ctx) return;
+                const now = this.ctx.currentTime;
+                if (type === 'shaker') {
+                    const noise = this.ctx.createBufferSource();
+                    noise.buffer = this.getNoiseBuffer();
+                    const filter = this.ctx.createBiquadFilter();
+                    const amp = this.ctx.createGain();
+                    filter.type = 'highpass';
+                    filter.frequency.value = 3800;
+                    amp.gain.setValueAtTime(.0005, now);
+                    amp.gain.linearRampToValueAtTime(vol * .48, now + .008);
+                    amp.gain.exponentialRampToValueAtTime(.0006, now + .105);
+                    noise.connect(filter);
+                    filter.connect(amp);
+                    this.route(amp, music, .025);
+                    noise.start(now);
+                    noise.stop(now + .12);
+                    return;
+                }
+
+                const osc = this.ctx.createOscillator();
+                const amp = this.ctx.createGain();
+                const filter = this.ctx.createBiquadFilter();
+                const isLow = type === 'timpani';
+                osc.type = isLow ? 'sine' : 'triangle';
+                osc.frequency.setValueAtTime(isLow ? 116 : 188, now);
+                osc.frequency.exponentialRampToValueAtTime(isLow ? 55 : 91, now + (isLow ? .34 : .16));
+                filter.type = 'lowpass';
+                filter.frequency.value = isLow ? 760 : 1250;
+                amp.gain.setValueAtTime(.0005, now);
+                amp.gain.linearRampToValueAtTime(vol, now + .012);
+                amp.gain.exponentialRampToValueAtTime(.0006, now + (isLow ? .42 : .22));
+                osc.connect(filter);
+                filter.connect(amp);
+                this.route(amp, music, .08);
+
+                const noise = this.ctx.createBufferSource();
+                noise.buffer = this.getNoiseBuffer();
+                const snap = this.ctx.createBiquadFilter();
+                const snapGain = this.ctx.createGain();
+                snap.type = 'bandpass';
+                snap.frequency.value = isLow ? 180 : 820;
+                snap.Q.value = .8;
+                snapGain.gain.setValueAtTime(.0005, now);
+                snapGain.gain.linearRampToValueAtTime(vol * .24, now + .006);
+                snapGain.gain.exponentialRampToValueAtTime(.0006, now + .065);
+                noise.connect(snap);
+                snap.connect(snapGain);
+                this.route(snapGain, music, .035);
+
+                osc.start(now);
+                osc.stop(now + (isLow ? .45 : .24));
+                noise.start(now);
+                noise.stop(now + .075);
+            },
+
+            drumRoll(durationSeconds = 1.4, intensity = 1) {
                 if (!this.sfxEnabled) return;
                 this.init();
                 if (!this.ctx) return;
-                const noiseBuf = this.getNoiseBuffer();
-                if (!noiseBuf) return;
-
-                const now = this.ctx.currentTime;
-                const hits = Math.floor(durationSeconds * 28);
+                const hits = Math.max(8, Math.floor(durationSeconds * 12));
                 for (let i = 0; i < hits; i++) {
                     const progress = i / hits;
-                    const hitTime = now + (i * (durationSeconds / hits));
-                    const hitVol = (0.02 + Math.pow(progress, 1.8) * 0.18) * intensity;
-
-                    const noise = this.ctx.createBufferSource();
-                    noise.buffer = noiseBuf;
-                    const filter = this.ctx.createBiquadFilter();
-                    filter.type = 'bandpass';
-                    filter.frequency.setValueAtTime(1100 + progress * 500, hitTime);
-                    filter.Q.setValueAtTime(1.2, hitTime);
-
-                    const gain = this.ctx.createGain();
-                    gain.gain.setValueAtTime(0.001, hitTime);
-                    gain.gain.linearRampToValueAtTime(hitVol, hitTime + 0.005);
-                    gain.gain.exponentialRampToValueAtTime(0.0008, hitTime + 0.045);
-
-                    noise.connect(filter);
-                    filter.connect(gain);
-                    gain.connect(this.ctx.destination);
-                    noise.start(hitTime);
-                    noise.stop(hitTime + 0.05);
-
-                    if (i % 2 === 0) {
-                        const osc = this.ctx.createOscillator();
-                        const bodyGain = this.ctx.createGain();
-                        osc.type = 'triangle';
-                        osc.frequency.setValueAtTime(165, hitTime);
-                        osc.frequency.exponentialRampToValueAtTime(85, hitTime + 0.035);
-
-                        bodyGain.gain.setValueAtTime(hitVol * 0.65, hitTime);
-                        bodyGain.gain.exponentialRampToValueAtTime(0.001, hitTime + 0.038);
-
-                        osc.connect(bodyGain);
-                        bodyGain.connect(this.ctx.destination);
-                        osc.start(hitTime);
-                        osc.stop(hitTime + 0.04);
-                    }
+                    const hitTime = i * durationSeconds / hits;
+                    const volume = (.018 + Math.pow(progress, 1.6) * .08) * intensity;
+                    setTimeout(() => this.playCinematicDrum('tom', volume, false), hitTime * 1000);
                 }
             },
 
             click() {
-                this.playNote(587.33, 'triangle', 0.08, 0, 0.1);
-                this.playNote(880, 'sine', 0.06, 0.02, 0.08);
+                if (!this.sfxEnabled) return;
+                this.init();
+                if (!this.ctx) return;
+                const now = this.ctx.currentTime;
+                const noise = this.ctx.createBufferSource();
+                noise.buffer = this.getNoiseBuffer();
+                const filter = this.ctx.createBiquadFilter();
+                const amp = this.ctx.createGain();
+                filter.type = 'bandpass';
+                filter.frequency.setValueAtTime(1450, now);
+                filter.Q.value = .65;
+                amp.gain.setValueAtTime(.0005, now);
+                amp.gain.linearRampToValueAtTime(.11, now + .004);
+                amp.gain.exponentialRampToValueAtTime(.0006, now + .055);
+                noise.connect(filter);
+                filter.connect(amp);
+                this.route(amp, false, .025);
+                noise.start(now);
+                noise.stop(now + .06);
+                this.playNote(245, 'triangle', .075, .005, .045);
             },
 
             playerJoin() {
-                const notes = [523.25, 659.25, 783.99, 1046.5];
-                notes.forEach((n, i) => this.playNote(n, 'triangle', 0.28, i * 0.06, 0.12));
+                [392, 493.88, 587.33].forEach((freq, i) => this.playNote(freq, 'triangle', .42, i * .095, .07));
             },
 
             harpReveal() {
-                const scale = [261.63, 293.66, 329.63, 392.00, 440.00, 523.25, 587.33, 659.25, 783.99, 880.00, 1046.50];
-                scale.forEach((freq, idx) => {
-                    this.playNote(freq, 'triangle', 0.65, idx * 0.045, 0.13);
-                    this.playNote(freq * 2, 'sine', 0.4, idx * 0.045, 0.04);
-                });
+                [392, 493.88, 587.33, 783.99].forEach((freq, i) => this.playNote(freq, 'triangle', .9, i * .11, .075 - i * .007));
             },
 
             wrongAnswer() {
-                this.playNote(329.63, 'triangle', 0.28, 0, 0.12);
-                this.playNote(293.66, 'triangle', 0.35, 0.15, 0.12);
-                this.playNote(246.94, 'sine', 0.45, 0.3, 0.12);
+                this.playNote(246.94, 'triangle', .25, 0, .075);
+                this.playNote(196, 'sine', .32, .12, .06);
             },
 
             tick(urgent = false) {
-                if (urgent) {
-                    this.playNote(880, 'triangle', 0.09, 0, 0.14);
-                    this.playNote(440, 'sine', 0.09, 0.03, 0.1);
-                } else {
-                    this.playNote(523.25, 'sine', 0.05, 0, 0.05);
-                }
+                this.playNote(urgent ? 659.25 : 493.88, 'triangle', urgent ? .1 : .075, 0, urgent ? .055 : .032);
             },
 
             podiumStep(rank) {
-                if (rank === 3) {
-                    this.playBrassNote(392.00, 0.0, 0.15, 0.14);
-                    this.playBrassNote(493.88, 0.15, 0.15, 0.15);
-                    this.playBrassNote(587.33, 0.30, 0.45, 0.17);
-                } else if (rank === 2) {
-                    this.playBrassNote(440.00, 0.0, 0.14, 0.14);
-                    this.playBrassNote(554.37, 0.14, 0.14, 0.15);
-                    this.playBrassNote(659.25, 0.28, 0.14, 0.16);
-                    this.playBrassNote(880.00, 0.42, 0.50, 0.18);
-                } else if (rank === 1) {
-                    this.shofar();
-                    const grand = [523.25, 659.25, 783.99, 1046.50, 1318.51, 1567.98];
-                    grand.forEach((f, i) => {
-                        this.playNote(f, 'triangle', 0.85, 0.45 + i * 0.06, 0.16);
-                    });
-                }
+                const motifs = {
+                    3: [392, 493.88, 587.33],
+                    2: [440, 554.37, 659.25],
+                    1: [523.25, 659.25, 783.99]
+                };
+                (motifs[rank] || motifs[3]).forEach((freq, i) => this.playNote(freq, 'triangle', .85, i * .12, .08));
+                if (rank === 1) setTimeout(() => this.shofar(), 420);
             },
 
-            // Synthesizes Lush Bowed Orchestral Strings (Cellos + Violas)
-            playStringPad(freq, duration = 1.6, vol = 0.036) {
-                if (!this.musicEnabled || !this.ctx) return;
+            playStringPad(freq, duration = 2.2, vol = .016) {
+                if (!this.musicEnabled) return;
+                this.init();
+                if (!this.ctx) return;
                 const now = this.ctx.currentTime;
-
-                const osc1 = this.ctx.createOscillator();
-                const osc2 = this.ctx.createOscillator();
                 const filter = this.ctx.createBiquadFilter();
-                const gain = this.ctx.createGain();
-
-                // Two slightly detuned sawtooth waves create a rich bowed violin/cello ensemble
-                osc1.type = 'sawtooth';
-                osc2.type = 'sawtooth';
-                osc1.frequency.setValueAtTime(freq, now);
-                osc2.frequency.setValueAtTime(freq * 1.006, now);
-
-                // Warm wooden string body resonance filter
+                const amp = this.ctx.createGain();
                 filter.type = 'lowpass';
                 filter.frequency.setValueAtTime(620, now);
-                filter.frequency.linearRampToValueAtTime(1350, now + duration * 0.45);
-                filter.frequency.linearRampToValueAtTime(750, now + duration);
-
-                // Smooth bowed string swell attack and release
-                gain.gain.setValueAtTime(0.0005, now);
-                gain.gain.linearRampToValueAtTime(vol, now + Math.min(0.35, duration * 0.3));
-                gain.gain.setValueAtTime(vol * 0.85, now + duration * 0.7);
-                gain.gain.exponentialRampToValueAtTime(0.0005, now + duration);
-
-                osc1.connect(filter);
-                osc2.connect(filter);
-                filter.connect(gain);
-                gain.connect(this.ctx.destination);
-
-                osc1.start(now);
-                osc2.start(now);
-                osc1.stop(now + duration + 0.05);
-                osc2.stop(now + duration + 0.05);
+                filter.frequency.linearRampToValueAtTime(1150, now + duration * .34);
+                filter.frequency.linearRampToValueAtTime(760, now + duration);
+                filter.Q.value = .45;
+                amp.gain.setValueAtTime(.0005, now);
+                amp.gain.linearRampToValueAtTime(vol, now + Math.min(.55, duration * .24));
+                amp.gain.setValueAtTime(vol * .72, now + duration * .72);
+                amp.gain.exponentialRampToValueAtTime(.0006, now + duration);
+                filter.connect(amp);
+                this.route(amp, true, .18);
+                [1, 1.003].forEach((detune, index) => {
+                    const osc = this.ctx.createOscillator();
+                    const voice = this.ctx.createGain();
+                    osc.type = index ? 'sawtooth' : 'sine';
+                    osc.frequency.setValueAtTime(freq * detune, now);
+                    voice.gain.value = index ? .11 : 1;
+                    osc.connect(voice);
+                    voice.connect(filter);
+                    osc.start(now);
+                    osc.stop(now + duration + .04);
+                });
             },
 
-            // Synthesizes Deep Biblical Timpani & Tribal Frame Drums
-            playCinematicDrum(type = 'timpani', vol = 0.09) {
-                if (!this.musicEnabled || !this.ctx) return;
-                const now = this.ctx.currentTime;
-
-                if (type === 'timpani') {
-                    // Deep resonant kettle/frame drum boom
-                    const osc = this.ctx.createOscillator();
-                    const gain = this.ctx.createGain();
-                    osc.type = 'sine';
-                    osc.frequency.setValueAtTime(118, now);
-                    osc.frequency.exponentialRampToValueAtTime(52, now + 0.32);
-
-                    gain.gain.setValueAtTime(0.001, now);
-                    gain.gain.linearRampToValueAtTime(vol, now + 0.012);
-                    gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.38);
-
-                    osc.connect(gain);
-                    gain.connect(this.ctx.destination);
-                    osc.start(now);
-                    osc.stop(now + 0.4);
-                } else if (type === 'tom') {
-                    // Mid-range ethnic hand drum / djembe slap
-                    const osc = this.ctx.createOscillator();
-                    const gain = this.ctx.createGain();
-                    osc.type = 'triangle';
-                    osc.frequency.setValueAtTime(185, now);
-                    osc.frequency.exponentialRampToValueAtTime(92, now + 0.16);
-
-                    gain.gain.setValueAtTime(0.001, now);
-                    gain.gain.linearRampToValueAtTime(vol * 0.75, now + 0.008);
-                    gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.18);
-
-                    osc.connect(gain);
-                    gain.connect(this.ctx.destination);
-                    osc.start(now);
-                    osc.stop(now + 0.2);
-                } else if (type === 'shaker') {
-                    // Soft desert tambourine/shaker accent
-                    const noiseBuf = this.getNoiseBuffer();
-                    if (!noiseBuf) return;
-                    const noise = this.ctx.createBufferSource();
-                    noise.buffer = noiseBuf;
-                    const filter = this.ctx.createBiquadFilter();
-                    filter.type = 'bandpass';
-                    filter.frequency.setValueAtTime(4800, now);
-                    filter.Q.setValueAtTime(1.8, now);
-                    const gain = this.ctx.createGain();
-                    gain.gain.setValueAtTime(0.0005, now);
-                    gain.gain.linearRampToValueAtTime(vol * 0.25, now + 0.005);
-                    gain.gain.exponentialRampToValueAtTime(0.0005, now + 0.06);
-                    noise.connect(filter);
-                    filter.connect(gain);
-                    gain.connect(this.ctx.destination);
-                    noise.start(now);
-                    noise.stop(now + 0.07);
-                }
-            },
-
-            // Cinematic Bible Epic Soundtrack (Orchestral Strings + Timpani Drums + Lyre)
             startBGM(mode = 'lobby') {
                 this.currentBgmMode = mode;
                 if (this.bgmInterval) clearInterval(this.bgmInterval);
                 if (!this.musicEnabled) return;
+                this.init();
+                if (!this.ctx) return;
 
-                // Epic Biblical Chord Progression (D minor -> Bb Major -> F Major -> C Major)
-                const epicStringChords = [
-                    [146.83, 220.00, 293.66, 349.23], // Dm
-                    [116.54, 174.61, 233.08, 293.66], // Bb
-                    [174.61, 261.63, 349.23, 440.00], // F
-                    [130.81, 196.00, 261.63, 329.63]  // C
+                const chords = [
+                    [146.83, 220, 293.66],
+                    [116.54, 174.61, 233.08],
+                    [174.61, 261.63, 349.23],
+                    [130.81, 196, 261.63]
                 ];
+                const lobbyNotes = [293.66, 349.23, 440, 523.25, 440, 349.23, 392, 493.88, 587.33, 493.88, 440, 349.23, 261.63, 329.63, 392, 440];
+                const questionNotes = [587.33, 0, 493.88, 587.33, 659.25, 0, 587.33, 493.88, 523.25, 0, 440, 523.25, 587.33, 659.25, 587.33, 440];
+                const stepMs = mode === 'question' ? 380 : 520;
+                const gain = this.musicBus.gain;
+                const now = this.ctx.currentTime;
+                gain.cancelScheduledValues(now);
+                gain.setValueAtTime(Math.max(.001, gain.value), now);
+                gain.linearRampToValueAtTime(.42, now + .9);
+                this.stepIndex = 0;
 
-                // Soaring Biblical String/Harp Melody Notes (D Dorian / Epic scale)
-                const lobbyLyreNotes = [
-                    293.66, 349.23, 440.00, 587.33, 523.25, 440.00, 349.23, 440.00,
-                    233.08, 293.66, 349.23, 440.00, 523.25, 440.00, 349.23, 293.66,
-                    349.23, 440.00, 523.25, 659.25, 587.33, 523.25, 440.00, 349.23,
-                    261.63, 329.63, 392.00, 523.25, 440.00, 392.00, 329.63, 261.63
-                ];
-
-                const questionMelodyNotes = [
-                    587.33, 0, 440.00, 523.25, 587.33, 659.25, 587.33, 440.00,
-                    466.16, 0, 349.23, 440.00, 523.25, 466.16, 440.00, 349.23,
-                    523.25, 0, 440.00, 523.25, 587.33, 659.25, 698.46, 587.33,
-                    523.25, 440.00, 392.00, 440.00, 523.25, 0, 392.00, 0
-                ];
-
-                const stepTime = mode === 'question' ? 210 : 280;
                 this.bgmInterval = setInterval(() => {
                     if (!this.musicEnabled || !this.ctx || this.ctx.state !== 'running') return;
-                    const idx = this.stepIndex % 32;
-                    const chordIdx = Math.floor(idx / 8) % epicStringChords.length;
-                    const currentChord = epicStringChords[chordIdx];
-
-                    // 1. Lush Bowed Orchestral String Pads (Swells on beat 0 and beat 4 of each 8-step bar)
-                    if (idx % 8 === 0) {
-                        const padDuration = (stepTime * 8) / 1000;
-                        currentChord.forEach((noteFreq, i) => {
-                            this.playStringPad(noteFreq, padDuration, i === 0 ? 0.032 : 0.022);
-                        });
+                    const idx = this.stepIndex % 64;
+                    if (idx % 16 === 0) {
+                        const chord = chords[Math.floor(idx / 16) % chords.length];
+                        const padDuration = stepMs * 16 / 1000;
+                        chord.forEach((freq, i) => this.playStringPad(freq, padDuration, i === 0 ? .012 : .008));
                     }
 
-                    // 2. Cinematic Drums & Percussion Rhythm
                     if (mode === 'lobby') {
-                        // Majestic, steady cinematic heartbeat pulse in the lobby
-                        if (idx % 8 === 0) this.playCinematicDrum('timpani', 0.085);
-                        if (idx % 8 === 4) this.playCinematicDrum('tom', 0.055);
-                        if (idx % 8 === 6) this.playCinematicDrum('tom', 0.045);
-                        if (idx % 4 === 2) this.playCinematicDrum('shaker', 0.04);
-
-                        // Gentle harp/string melody over the strings
-                        const lNote = lobbyLyreNotes[idx];
-                        if (lNote > 0) {
-                            this.playBgmTone(lNote, 'triangle', 0.45, 0.036);
+                        if (idx % 2 === 0) {
+                            const note = lobbyNotes[Math.floor(idx / 2) % lobbyNotes.length];
+                            this.playPluck(note, 1.7, .026, true);
                         }
-                    } else if (mode === 'question') {
-                        // Driving epic biblical war-drum & frame-drum groove during active questions
-                        if (idx % 4 === 0) this.playCinematicDrum('timpani', 0.11);
-                        if (idx % 4 === 2) this.playCinematicDrum('tom', 0.075);
-                        if (idx % 8 === 7) this.playCinematicDrum('tom', 0.065);
-                        if (idx % 2 === 1) this.playCinematicDrum('shaker', 0.06);
-
-                        // Heroic spiccato string/lyre lead
-                        const qNote = questionMelodyNotes[idx];
-                        if (qNote > 0) {
-                            this.playStringPad(qNote, 0.32, 0.035);
-                            this.playBgmTone(qNote, 'triangle', 0.22, 0.04);
+                        if (idx % 16 === 8) this.playCinematicDrum('timpani', .016, true);
+                        if (idx % 8 === 6) this.playCinematicDrum('shaker', .012, true);
+                    } else {
+                        if (idx % 2 === 0) {
+                            const note = questionNotes[Math.floor(idx / 2) % questionNotes.length];
+                            if (note) this.playPluck(note, .72, .021, true);
                         }
+                        if (idx % 4 === 0) this.playCinematicDrum('timpani', .022, true);
+                        if (idx % 8 === 6) this.playCinematicDrum('shaker', .016, true);
                     }
-
                     this.stepIndex++;
-                }, stepTime);
+                }, stepMs);
             },
 
             playBgmTone(freq, type, duration, vol) {
-                if (!this.musicEnabled || !this.ctx) return;
-                const now = this.ctx.currentTime;
-                const osc = this.ctx.createOscillator();
-                const gain = this.ctx.createGain();
-                osc.type = type;
-                osc.frequency.setValueAtTime(freq, now);
-                gain.gain.setValueAtTime(0.0005, now);
-                gain.gain.linearRampToValueAtTime(vol, now + 0.015);
-                gain.gain.exponentialRampToValueAtTime(0.0005, now + duration);
-                osc.connect(gain);
-                gain.connect(this.ctx.destination);
-                osc.start(now);
-                osc.stop(now + duration + 0.02);
+                if (!this.musicEnabled) return;
+                this.playPluck(freq, duration, vol, true);
             },
 
             stopBGM() {
                 if (this.bgmInterval) clearInterval(this.bgmInterval);
                 this.bgmInterval = null;
+                if (this.ctx && this.musicBus) {
+                    const now = this.ctx.currentTime;
+                    const gain = this.musicBus.gain;
+                    gain.cancelScheduledValues(now);
+                    gain.setValueAtTime(Math.max(.001, gain.value), now);
+                    gain.linearRampToValueAtTime(.001, now + .42);
+                }
             }
         };
 
@@ -1613,13 +1896,13 @@
             const label = document.getElementById('music-label');
             if (SoundEngine.musicEnabled) {
                 btn.classList.remove('muted');
-                icon.innerText = '🎻';
-                label.innerText = 'Music On';
+                icon.innerText = '♫';
+                label.innerText = 'Score On';
                 if (SoundEngine.currentBgmMode) SoundEngine.startBGM(SoundEngine.currentBgmMode);
             } else {
                 btn.classList.add('muted');
                 icon.innerText = '🔇';
-                label.innerText = 'Music Off';
+                label.innerText = 'Score Off';
                 SoundEngine.stopBGM();
             }
         };
@@ -1632,13 +1915,13 @@
             const label = document.getElementById('sfx-label');
             if (SoundEngine.sfxEnabled) {
                 btn.classList.remove('muted');
-                icon.innerText = '🔔';
-                label.innerText = 'SFX On';
+                icon.innerText = '✦';
+                label.innerText = 'Sounds On';
                 SoundEngine.click();
             } else {
                 btn.classList.add('muted');
                 icon.innerText = '🔕';
-                label.innerText = 'SFX Off';
+                label.innerText = 'Sounds Off';
             }
         };
 
