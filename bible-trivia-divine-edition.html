@@ -4,6 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>Bible Trivia | Divine Edition</title>
+    <meta name="theme-color" content="#090514">
+    <meta name="description" content="Play a live multiplayer Bible trivia game with friends.">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="icon" href="./bible-trivia-icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="./bible-trivia-icon-192.png">
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
@@ -255,6 +262,7 @@
         .timer-urgent { background: linear-gradient(90deg, #f43f5e, #dc2626) !important; box-shadow: 0 0 14px rgba(244, 63, 94, 0.7); }
 
         button, input, textarea { font: inherit; }
+        #install-app-button { display: none; position: fixed; right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); z-index: 90; padding: 12px 18px; border-radius: 999px; font-weight: 800; cursor: pointer; }
         button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid rgba(254, 240, 138, 0.9); outline-offset: 2px; }
         .eyebrow { color: #fde047; font-size: .7rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
         .home-card { background: linear-gradient(160deg, rgba(49, 27, 92, 0.9), rgba(19, 14, 43, 0.95) 58%, rgba(59, 23, 69, 0.9)); }
@@ -1464,6 +1472,32 @@
         </main>
     </div>
 
+        <button id="install-app-button" class="btn-primary" type="button" aria-label="Install Bible Trivia on this device">Install app</button>
+    <script>
+        (() => {
+            const button = document.getElementById('install-app-button');
+            let installPrompt;
+            window.addEventListener('beforeinstallprompt', (event) => {
+                event.preventDefault();
+                installPrompt = event;
+                button.style.display = 'block';
+            });
+            button.addEventListener('click', async () => {
+                if (!installPrompt) return;
+                installPrompt.prompt();
+                await installPrompt.userChoice;
+                installPrompt = null;
+                button.style.display = 'none';
+            });
+            window.addEventListener('appinstalled', () => {
+                button.style.display = 'none';
+                installPrompt = null;
+            });
+            if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+                window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js').catch(() => {}));
+            }
+        })();
+    </script>
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
